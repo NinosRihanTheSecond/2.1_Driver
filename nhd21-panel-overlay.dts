@@ -1,0 +1,28 @@
+/dts-v1/;
+/plugin/;
+/ {
+    compatible = "brcm,bcm2835";
+    fragment@0 {
+        target = <&dsi1>;
+        __overlay__ {
+            status = "okay";
+            #address-cells = <1>;
+            #size-cells = <0>;
+            port {
+                dsi_out_port: endpoint {
+                    remote-endpoint = <&panel_dsi_port>;
+                };
+            };
+            nhd21: nhd21@0 {
+                compatible = "newhaven,nhd21-480480af-asxp";
+                status = "okay";
+                reg = <0>;
+                port {
+                    panel_dsi_port: endpoint {
+                        remote-endpoint = <&dsi_out_port>;
+                    };
+                };
+            };
+        };
+    };
+};
